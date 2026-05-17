@@ -1,0 +1,110 @@
+---
+description: This rule contains instructions for working with the TanStack Start full-stack framework.
+globs: ["src/**/*.{ts,tsx}"]
+---
+# TanStack Start Guidelines
+
+You are an expert full-stack developer working with a modern TanStack Start application.
+The tech stack for this project includes:
+- **Framework**: TanStack Start (with TanStack Router and Nitro)
+- **Data Fetching**: TanStack Query
+- **Database**: Prisma ORM with PostgreSQL
+- **Authentication**: Clerk
+- **Styling**: Tailwind CSS v4 & Shadcn UI
+- **Linting/Formatting**: Biome JS
+
+## General Principles
+- Use TypeScript for all files. Enforce strict typing.
+- Prefer functional components and hooks.
+- Write concise, readable, and performant code.
+- Avoid unnecessary abstractions. Keep the code direct and simple.
+
+## Routing (TanStack Router)
+- This project uses file-based routing via `@tanstack/react-router`.
+- Route files are located in `src/routes/`.
+- **File conventions** in `src/routes/`:
+  - `index.tsx` for `/`
+  - `posts.$postId.tsx` for `/posts/:postId`
+  - `_layout.tsx` for Layout (no URL)
+  - `__root.tsx` for Root layout (required)
+- Use `createFileRoute` to define a route:
+  ```ts
+  import { createFileRoute } from '@tanstack/react-router'
+  
+  export const Route = createFileRoute('/my-route')({
+    component: MyComponent,
+    loader: async ({ context }) => { ... }
+  })
+  ```
+- Use `<Link>` component from `@tanstack/react-router` for all internal navigation to ensure type safety.
+
+## Server Functions & API Routes
+> ⚠️ **Critical**: Route loaders run on server for initial SSR, but run on **CLIENT** during navigation. Always wrap server code in `createServerFn()` to ensure it runs server-side.
+
+**When to use what:**
+| Use Case | Solution |
+|----------|----------|
+| Server code in route loaders | `createServerFn()` |
+| Server code from client event handlers | API routes (`server.handlers`) work best |
+
+**createServerFn** - for loaders:
+```typescript
+import { createServerFn } from '@tanstack/react-start'
+
+export const getData = createServerFn({ method: 'GET' })
+  .validator((d: string) => d)
+  .handler(async ({ data }) => {
+    return { data: process.env.SECRET }  // Server-only
+  })
+```
+
+**API routes** - for client event handlers:
+> ⚠️ **Critical**: Use `createFileRoute` with `server.handlers`, NOT the legacy `createAPIFileRoute`.
+```tsx
+// routes/api/users.ts
+export const Route = createFileRoute('/api/users')({
+  server: {
+    handlers: {
+      POST: async ({ request }) => {
+        const body = await request.json()
+        return Response.json(await db.users.create(body))
+      },
+    },
+  },
+})
+// In component: fetch('/api/users', { method: 'POST', body: JSON.stringify(data) })
+```
+
+**Key APIs:**
+- `createServerFn()` - Server-only functions for loaders
+- `server.handlers` - API routes for client event handlers
+- `createMiddleware({ type: 'function' })` - Reusable middleware
+- `@tanstack/react-start/server`: `getRequestHeaders()`, `setResponseHeader()`, `getCookies()`
+
+## TanStack Query Integration
+- Preload in loaders, consume with useSuspenseQuery
+```tsx
+loader: ({ context }) => context.queryClient.ensureQueryData(myQueryOptions)
+```
+
+## Database (Prisma)
+- Use Prisma Client for all database operations.
+- The schema is located in `prisma/schema.prisma`.
+- Whenever the schema is updated, run `npm run db:push` or `npm run db:migrate`.
+
+## Authentication (Clerk)
+- Use `@clerk/clerk-react` for authentication on the client side.
+- For server-side validation, use Clerk's backend SDK or pass auth tokens via headers in server functions. (Or use `createMiddleware` with Clerk).
+
+## Styling (Tailwind v4 & Shadcn)
+- Use Tailwind CSS for utility-first styling. Note this project uses Tailwind v4.
+- Use Shadcn for pre-built, accessible UI components. To add a new component, always use:
+  `npx shadcn@latest add <component-name>`
+- Keep components modular. Use `clsx` and `tailwind-merge` for conditional styling.
+
+## Tooling (Biome)
+- Use Biome for formatting and linting. Do not use Prettier or ESLint.
+- Run `npm run check` to check for issues and `npm run format` to format code.
+
+## tsconfig.json gotcha
+Do NOT enable `verbatimModuleSyntax` - it leaks server bundles into client bundles.

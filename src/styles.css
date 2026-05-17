@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Core variables derived from VoiceHire AI design system (designSystem.md) */
+  --background: #f8f9ff;
+  --foreground: #0b1c30;
+
+  --card: #ffffff;
+  --card-foreground: #0b1c30;
+
+  --popover: #ffffff;
+  --popover-foreground: #0b1c30;
+
+  --primary: #0F172A; /* Deep Slate Blue */
+  --primary-foreground: #ffffff;
+
+  --secondary: #0D9488; /* Teal */
+  --secondary-foreground: #ffffff;
+
+  --muted: #e5eeff; /* surface-container */
+  --muted-foreground: #45464d; /* on-surface-variant */
+
+  --accent: #3B82F6; /* Electric Blue */
+  --accent-foreground: #ffffff;
+
+  --destructive: #ba1a1a;
+  --destructive-foreground: #ffffff;
+
+  --border: #c6c6cd; /* outline-variant */
+  --input: #e2e8f0;
+  --ring: #3B82F6;
+
+  --radius: 0.5rem;
+
+  /* Additional Semantic Colors from the Design System */
+  --surface-dim: #cbdbf5;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eff4ff;
+  --surface-container: #e5eeff;
+  --surface-container-high: #dce9ff;
+  --surface-container-highest: #d3e4fe;
+  --inverse-surface: #213145;
+  --inverse-on-surface: #eaf1ff;
+  --outline: #76777d;
+  --surface-tint: #565e74;
+}
+
+.dark {
+  /* Dark mode is disabled or mapped neutrally per strict adherence to the light-focused corporate recruitment context */
+  --background: #0b1c30;
+  --foreground: #f8f9ff;
+  --card: #131b2e;
+  --card-foreground: #f8f9ff;
+  --popover: #131b2e;
+  --popover-foreground: #f8f9ff;
+  --primary: #ffffff;
+  --primary-foreground: #0F172A;
+  --secondary: #86f2e4;
+  --secondary-foreground: #006f66;
+  --muted: #213145;
+  --muted-foreground: #bec6e0;
+  --accent: #3980f4;
+  --accent-foreground: #ffffff;
+  --destructive: #ffdad6;
+  --destructive-foreground: #93000a;
+  --border: #45464d;
+  --input: #45464d;
+  --ring: #3B82F6;
+}
+
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-full: 9999px;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+}

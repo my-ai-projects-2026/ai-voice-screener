@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-background": "#0b1c30", "secondary-container": "#86f2e4", "surface-container-low": "#eff4ff", "outline-variant": "#c6c6cd", "on-error-container": "#93000a", "surface-tint": "#565e74", "surface-container-high": "#dce9ff", "inverse-surface": "#213145", "on-error": "#ffffff", "on-primary": "#ffffff", "surface-bright": "#f8f9ff", "on-tertiary-fixed": "#001a42", error: "#ba1a1a", "on-primary-fixed-variant": "#3f465c", "inverse-primary": "#bec6e0", "tertiary-container": "#001a42", secondary: "#006a61", primary: "#000000", "on-secondary": "#ffffff", "inverse-on-surface": "#eaf1ff", "on-tertiary-fixed-variant": "#004395", "on-tertiary-container": "#3980f4", "primary-fixed": "#dae2fd", "on-secondary-fixed-variant": "#005049", "on-primary-container": "#7c839b", "tertiary-fixed-dim": "#adc6ff", tertiary: "#000000", "error-container": "#ffdad6", "tertiary-fixed": "#d8e2ff", "on-tertiary": "#ffffff", "on-surface": "#0b1c30", "surface-container-highest": "#d3e4fe", "surface-variant": "#d3e4fe", "on-surface-variant": "#45464d", "primary-fixed-dim": "#bec6e0", surface: "#f8f9ff", "on-secondary-container": "#006f66", "surface-container": "#e5eeff", "secondary-fixed": "#89f5e7", background: "#f8f9ff", "surface-dim": "#cbdbf5", "on-primary-fixed": "#131b2e", "secondary-fixed-dim": "#6bd8cb", "on-secondary-fixed": "#00201d", "surface-container-lowest": "#ffffff", "primary-container": "#131b2e", outline: "#76777d"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"margin-desktop": "40px", xs: "8px", gutter: "20px", sm: "12px", base: "4px", "margin-mobile": "16px", lg: "24px", xl: "32px", md: "16px"}, fontFamily: {"headline-lg-mobile": ["Inter"], "transcript-text": ["Inter"], "headline-md": ["Inter"], "score-display": ["Inter"], "body-lg": ["Inter"], "headline-lg": ["Inter"], "label-caps": ["Inter"], "body-md": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"headline-lg-mobile": ["24px", {lineHeight: "1.2", fontWeight: "700"}], "transcript-text": ["15px", {lineHeight: "1.8", letterSpacing: "0.01em", fontWeight: "400"}], "headline-md": ["20px", {lineHeight: "1.4", fontWeight: "600"}], "score-display": ["18px", {lineHeight: "1.0", fontWeight: "700"}], "body-lg": ["16px", {lineHeight: "1.6", fontWeight: "400"}], "headline-lg": ["32px", {lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700"}], "label-caps": ["12px", {lineHeight: "1.0", letterSpacing: "0.05em", fontWeight: "600"}], "body-md": ["14px", {lineHeight: "1.5", fontWeight: "400"}]}}}};</script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<main class="flex min-h-screen flex-col md:flex-row overflow-hidden">
+<!-- Left Section: Maritime/Logistics Visual -->
+<section class="hidden md:flex md:w-1/2 lg:w-3/5 relative overflow-hidden bg-primary-container">
+<img alt="Maritime Command Center" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-overlay" data-alt="A sophisticated maritime vessel bridge at dusk, featuring glowing blue instrumentation panels and radar screens displaying nautical data. The view through the reinforced glass windows shows a calm ocean horizon under a deep twilight sky. The lighting is cinematic, focusing on the sharp lines of modern naval technology and industrial logistics equipment. The atmosphere is professional, quiet, and highly focused, emphasizing global scale and precision navigation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDMi5dzphcELYBLHKFLdr04Ty3Ack3BTHouEZgmMVghMjW2yLbYnS-5-HoNPkmyiQQOXlYxt2CIgQjKwFGiN-Xg8zQVYHPgqJzYKE7NpESXrY9ZBNXoALfdZxqNbup182eLPwEdQEkqbsBoHlf9osZ0CgUNb2j2P0FubAxaVaLQbLjx7dQStX3E-9LyAsHRrh45DwMwA7LqRP8NlZIG2KL5BbsJ3SvZPqE1zaTpLhhmwqR3h5LagIVlzFF2io95Qbsc8-TNH-cJsc"/>
+<div class="relative z-10 flex flex-col justify-end p-xl h-full bg-gradient-to-t from-primary-container via-transparent to-transparent">
+<div class="max-w-xl">
+<span class="font-label-caps text-label-caps text-secondary-container mb-xs block">RECRUITMENT INTELLIGENCE</span>
+<h1 class="font-headline-lg text-headline-lg text-white mb-md">Navigate the Talent Horizon.</h1>
+<p class="font-body-lg text-body-lg text-on-primary-container opacity-90">
+                        Screener.AI leverages advanced audio analysis to identify top-tier Deck Officers and maritime leaders. Securely manage your candidate pipeline with industry-leading precision.
+                    </p>
+</div>
+</div>
+<!-- Accent Element -->
+<div class="absolute top-xl left-xl z-20">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-white text-3xl">anchor</span>
+<span class="font-headline-md text-headline-md font-black text-white tracking-tight">Screener.AI</span>
+</div>
+</div>
+</section>
+<!-- Right Section: Login Form -->
+<section class="w-full md:w-1/2 lg:w-2/5 flex items-center justify-center p-md bg-surface-bright">
+<div class="w-full max-w-md">
+<!-- Mobile Branding -->
+<div class="md:hidden flex items-center gap-xs mb-xl">
+<span class="material-symbols-outlined text-primary text-2xl">anchor</span>
+<span class="font-headline-md text-headline-md font-black text-primary tracking-tight">Screener.AI</span>
+</div>
+<div class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Recruiter Sign In</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Enter your credentials to access the recruitment suite.</p>
+</div>
+<form class="space-y-lg">
+<!-- Email Field -->
+<div class="space-y-base">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">mail</span>
+<input class="w-full pl-11 pr-md py-sm bg-white border border-outline-variant rounded-lg font-body-md text-body-md focus:ring-2 focus:ring-primary focus:ring-offset-2 outline-none transition-all placeholder:text-outline-variant" id="email" name="email" placeholder="name@screener.ai" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-base">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="password">Password</label>
+<a class="font-label-caps text-label-caps text-on-tertiary-container hover:underline" href="#">Forgot Password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">lock</span>
+<input class="w-full pl-11 pr-md py-sm bg-white border border-outline-variant rounded-lg font-body-md text-body-md focus:ring-2 focus:ring-primary focus:ring-offset-2 outline-none transition-all placeholder:text-outline-variant" id="password" name="password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center gap-xs">
+<input class="w-4 h-4 text-primary border-outline-variant rounded focus:ring-primary" id="remember" type="checkbox"/>
+<label class="font-body-md text-body-md text-on-surface-variant" for="remember">Stay signed in for 30 days</label>
+</div>
+<!-- CTA -->
+<button class="w-full bg-primary text-white py-md px-lg rounded-lg font-headline-md text-headline-md hover:bg-opacity-90 active:scale-[0.98] transition-all flex justify-center items-center gap-xs" type="submit">
+                        Sign In
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</form>
+<!-- Footer Info -->
+<div class="mt-xl pt-lg border-t border-outline-variant flex flex-col gap-md">
+<p class="font-body-md text-body-md text-on-surface-variant text-center">
+                        Don't have an account? <a class="text-primary font-bold hover:underline" href="#">Contact Administrator</a>
+</p>
+<div class="flex justify-center gap-lg">
+<a class="font-label-caps text-label-caps text-outline hover:text-on-surface" href="#">Privacy Policy</a>
+<a class="font-label-caps text-label-caps text-outline hover:text-on-surface" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Global Layout Note: Shell suppressed per Transactional screen rules -->
+</body></html>
