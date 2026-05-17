@@ -64,8 +64,7 @@ function LoginRoute() {
 					}
 				});
 			} else {
-				console.log(signIn.status);
-				setGlobalError("Additional steps required for login.");
+			setGlobalError("Additional steps required for login.");
 			}
 		} catch (err: unknown) {
 			console.error("Login error:", err);
@@ -193,18 +192,18 @@ function LoginRoute() {
 							</Link>
 						</p>
 						<div className="flex justify-center gap-st-lg">
-							<a
+							<Link
 								className="font-label-caps text-label-caps text-outline hover:text-on-surface uppercase tracking-wide"
-								href="#"
+								to="/"
 							>
 								Privacy Policy
-							</a>
-							<a
+							</Link>
+							<Link
 								className="font-label-caps text-label-caps text-outline hover:text-on-surface uppercase tracking-wide"
-								href="#"
+								to="/"
 							>
 								Terms of Service
-							</a>
+							</Link>
 						</div>
 					</div>
 				</div>
