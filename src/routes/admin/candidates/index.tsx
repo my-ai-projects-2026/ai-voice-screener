@@ -176,8 +176,6 @@ function CandidatesRoute() {
 		"All",
 	);
 	const [scoreFilter, setScoreFilter] = useState<string>("All");
-	const [showStatusMenu, setShowStatusMenu] = useState(false);
-	const [showScoreMenu, setShowScoreMenu] = useState(false);
 
 	const filtered = candidates.filter((c) => {
 		const statusOk =
@@ -223,70 +221,62 @@ function CandidatesRoute() {
 
 				<div className="flex items-center gap-2.5 shrink-0">
 					{/* Filter by Status */}
-					<div className="relative">
-						<Button
-							id="filter-status-btn"
-							variant="outline"
-							className="gap-2 border-[#c6c6cd] text-sm text-[#0b1c30] hover:bg-[#eff4ff]"
-							onClick={() => {
-								setShowStatusMenu((v) => !v);
-								setShowScoreMenu(false);
-							}}
-						>
-							<Filter className="w-4 h-4 text-[#45464d]" />
-							{statusFilter === "All" ? "Filter by Status" : statusFilter}
-						</Button>
-						{showStatusMenu && (
-							<div className="absolute right-0 top-full mt-1 z-20 bg-white border border-[#c6c6cd] rounded-lg shadow-lg overflow-hidden min-w-[160px]">
-								{STATUS_OPTIONS.map((s) => (
-									<button
-										key={s}
-										type="button"
-										onClick={() => {
-											setStatusFilter(s);
-											setShowStatusMenu(false);
-										}}
-										className={`w-full text-left px-4 py-2.5 text-sm hover:bg-[#eff4ff] transition-colors ${statusFilter === s ? "font-semibold text-[#0b1c30]" : "text-[#45464d]"}`}
-									>
-										{s}
-									</button>
-								))}
-							</div>
-						)}
-					</div>
+					<DropdownMenu>
+						<DropdownMenuTrigger asChild>
+							<Button
+								id="filter-status-btn"
+								variant="outline"
+								className="gap-2 border-[#c6c6cd] text-sm text-[#0b1c30] hover:bg-[#eff4ff] cursor-pointer"
+							>
+								<Filter className="w-4 h-4 text-[#45464d]" />
+								{statusFilter === "All" ? "Filter by Status" : statusFilter}
+							</Button>
+						</DropdownMenuTrigger>
+						<DropdownMenuContent align="end" className="w-44">
+							{STATUS_OPTIONS.map((s) => (
+								<DropdownMenuItem
+									key={s}
+									onClick={() => setStatusFilter(s)}
+									className={`cursor-pointer transition-colors ${
+										statusFilter === s
+											? "font-semibold text-[#0b1c30] bg-[#eff4ff]"
+											: "text-[#45464d]"
+									}`}
+								>
+									{s}
+								</DropdownMenuItem>
+							))}
+						</DropdownMenuContent>
+					</DropdownMenu>
 
 					{/* Score Range */}
-					<div className="relative">
-						<Button
-							id="filter-score-btn"
-							variant="outline"
-							className="gap-2 border-[#c6c6cd] text-sm text-[#0b1c30] hover:bg-[#eff4ff]"
-							onClick={() => {
-								setShowScoreMenu((v) => !v);
-								setShowStatusMenu(false);
-							}}
-						>
-							{scoreFilter === "All" ? "Score Range" : scoreFilter}
-							<ChevronDown className="w-4 h-4 text-[#45464d]" />
-						</Button>
-						{showScoreMenu && (
-							<div className="absolute right-0 top-full mt-1 z-20 bg-white border border-[#c6c6cd] rounded-lg shadow-lg overflow-hidden min-w-[140px]">
-								{["All", "80-100", "50-79", "0-49"].map((s) => (
-									<button
-										key={s}
-										type="button"
-										onClick={() => {
-											setScoreFilter(s);
-											setShowScoreMenu(false);
-										}}
-										className={`w-full text-left px-4 py-2.5 text-sm hover:bg-[#eff4ff] transition-colors ${scoreFilter === s ? "font-semibold text-[#0b1c30]" : "text-[#45464d]"}`}
-									>
-										{s === "All" ? "All Scores" : `${s}%`}
-									</button>
-								))}
-							</div>
-						)}
-					</div>
+					<DropdownMenu>
+						<DropdownMenuTrigger asChild>
+							<Button
+								id="filter-score-btn"
+								variant="outline"
+								className="gap-2 border-[#c6c6cd] text-sm text-[#0b1c30] hover:bg-[#eff4ff] cursor-pointer"
+							>
+								{scoreFilter === "All" ? "Score Range" : scoreFilter}
+								<ChevronDown className="w-4 h-4 text-[#45464d]" />
+							</Button>
+						</DropdownMenuTrigger>
+						<DropdownMenuContent align="end" className="w-36">
+							{["All", "80-100", "50-79", "0-49"].map((s) => (
+								<DropdownMenuItem
+									key={s}
+									onClick={() => setScoreFilter(s)}
+									className={`cursor-pointer transition-colors ${
+										scoreFilter === s
+											? "font-semibold text-[#0b1c30] bg-[#eff4ff]"
+											: "text-[#45464d]"
+									}`}
+								>
+									{s === "All" ? "All Scores" : `${s}%`}
+								</DropdownMenuItem>
+							))}
+						</DropdownMenuContent>
+					</DropdownMenu>
 				</div>
 			</div>
 
