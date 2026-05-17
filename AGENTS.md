@@ -30,6 +30,7 @@ Welcome! If you are an AI coding assistant or agent, this document provides the 
    - Always read and follow `.cursor/rules/tanstack.mdc`. 
    - **Crucial**: Use `createServerFn` for server logic and `server.handlers` inside `createFileRoute` for API routes. 
    - Never use Next.js patterns (like `app/api/route.ts` or `next/navigation`).
+   - Utilize the newly installed `google-labs-code/stitch-skills` specifically tailored for TanStack Start (e.g., `stitch-loop`, `taste-design`, `design-md`) to generate robust layouts, synthesize designs, and integrate shadcn/ui components consistently.
 2. **Component Architecture**: 
    - Favor small, reusable components. 
    - UI components should be generated using Shadcn (`npx shadcn@latest add <component-name>`).

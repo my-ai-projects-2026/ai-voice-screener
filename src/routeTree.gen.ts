@@ -9,48 +9,121 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as authLoginRouteImport } from './routes/(auth)/login'
+import { Route as AuthLoginRouteImport } from './routes/auth/login'
+import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
+import { Route as AdminInterviewsRouteImport } from './routes/admin/interviews'
+import { Route as AdminCandidatesRouteImport } from './routes/admin/candidates'
+import { Route as AdmindashboardIndexRouteImport } from './routes/admin/(dashboard)/index'
 
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const authLoginRoute = authLoginRouteImport.update({
-  id: '/(auth)/login',
-  path: '/login',
+const AuthLoginRoute = AuthLoginRouteImport.update({
+  id: '/auth/login',
+  path: '/auth/login',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminInterviewsRoute = AdminInterviewsRouteImport.update({
+  id: '/interviews',
+  path: '/interviews',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCandidatesRoute = AdminCandidatesRouteImport.update({
+  id: '/candidates',
+  path: '/candidates',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdmindashboardIndexRoute = AdmindashboardIndexRouteImport.update({
+  id: '/(dashboard)/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/login': typeof authLoginRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/admin/candidates': typeof AdminCandidatesRoute
+  '/admin/interviews': typeof AdminInterviewsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/auth/login': typeof AuthLoginRoute
+  '/admin/': typeof AdmindashboardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/login': typeof authLoginRoute
+  '/admin/candidates': typeof AdminCandidatesRoute
+  '/admin/interviews': typeof AdminInterviewsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/auth/login': typeof AuthLoginRoute
+  '/admin': typeof AdmindashboardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/(auth)/login': typeof authLoginRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/admin/candidates': typeof AdminCandidatesRoute
+  '/admin/interviews': typeof AdminInterviewsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/auth/login': typeof AuthLoginRoute
+  '/admin/(dashboard)/': typeof AdmindashboardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/admin/candidates'
+    | '/admin/interviews'
+    | '/admin/settings'
+    | '/auth/login'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login'
-  id: '__root__' | '/' | '/(auth)/login'
+  to:
+    | '/'
+    | '/admin/candidates'
+    | '/admin/interviews'
+    | '/admin/settings'
+    | '/auth/login'
+    | '/admin'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/admin/candidates'
+    | '/admin/interviews'
+    | '/admin/settings'
+    | '/auth/login'
+    | '/admin/(dashboard)/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  authLoginRoute: typeof authLoginRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  AuthLoginRoute: typeof AuthLoginRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -58,19 +131,64 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(auth)/login': {
-      id: '/(auth)/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof authLoginRouteImport
+    '/auth/login': {
+      id: '/auth/login'
+      path: '/auth/login'
+      fullPath: '/auth/login'
+      preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/interviews': {
+      id: '/admin/interviews'
+      path: '/interviews'
+      fullPath: '/admin/interviews'
+      preLoaderRoute: typeof AdminInterviewsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/candidates': {
+      id: '/admin/candidates'
+      path: '/candidates'
+      fullPath: '/admin/candidates'
+      preLoaderRoute: typeof AdminCandidatesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/(dashboard)/': {
+      id: '/admin/(dashboard)/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdmindashboardIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
   }
 }
 
+interface AdminRouteChildren {
+  AdminCandidatesRoute: typeof AdminCandidatesRoute
+  AdminInterviewsRoute: typeof AdminInterviewsRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdmindashboardIndexRoute: typeof AdmindashboardIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminCandidatesRoute: AdminCandidatesRoute,
+  AdminInterviewsRoute: AdminInterviewsRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdmindashboardIndexRoute: AdmindashboardIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  authLoginRoute: authLoginRoute,
+  AdminRoute: AdminRouteWithChildren,
+  AuthLoginRoute: AuthLoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

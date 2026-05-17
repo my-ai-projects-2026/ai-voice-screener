@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Anchor, Mail, Lock, ArrowRight } from "lucide-react";
+import { Anchor, ArrowRight, Lock, Mail } from "lucide-react";
 
-export const Route = createFileRoute("/(auth)/login")({
+export const Route = createFileRoute("/auth/login")({
 	component: LoginRoute,
 });
 
