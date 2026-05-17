@@ -19,6 +19,7 @@ import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin/analytics'
 import { Route as AdminCandidatesIndexRouteImport } from './routes/admin/candidates/index'
 import { Route as AdmindashboardIndexRouteImport } from './routes/admin/(dashboard)/index'
+import { Route as AdminCandidatesNewRouteImport } from './routes/admin/candidates/new'
 
 const AuthRouteRoute = AuthRouteRouteImport.update({
   id: '/auth',
@@ -70,6 +71,11 @@ const AdmindashboardIndexRoute = AdmindashboardIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminCandidatesNewRoute = AdminCandidatesNewRouteImport.update({
+  id: '/candidates/new',
+  path: '/candidates/new',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -80,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/admin/templates': typeof AdminTemplatesRoute
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
+  '/admin/candidates/new': typeof AdminCandidatesNewRoute
   '/admin/': typeof AdmindashboardIndexRoute
   '/admin/candidates/': typeof AdminCandidatesIndexRoute
 }
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/admin/templates': typeof AdminTemplatesRoute
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
+  '/admin/candidates/new': typeof AdminCandidatesNewRoute
   '/admin': typeof AdmindashboardIndexRoute
   '/admin/candidates': typeof AdminCandidatesIndexRoute
 }
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/admin/templates': typeof AdminTemplatesRoute
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
+  '/admin/candidates/new': typeof AdminCandidatesNewRoute
   '/admin/(dashboard)/': typeof AdmindashboardIndexRoute
   '/admin/candidates/': typeof AdminCandidatesIndexRoute
 }
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/admin/templates'
     | '/auth/sign-in'
     | '/auth/sign-up'
+    | '/admin/candidates/new'
     | '/admin/'
     | '/admin/candidates/'
   fileRoutesByTo: FileRoutesByTo
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/admin/templates'
     | '/auth/sign-in'
     | '/auth/sign-up'
+    | '/admin/candidates/new'
     | '/admin'
     | '/admin/candidates'
   id:
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/admin/templates'
     | '/auth/sign-in'
     | '/auth/sign-up'
+    | '/admin/candidates/new'
     | '/admin/(dashboard)/'
     | '/admin/candidates/'
   fileRoutesById: FileRoutesById
@@ -223,6 +235,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdmindashboardIndexRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/candidates/new': {
+      id: '/admin/candidates/new'
+      path: '/candidates/new'
+      fullPath: '/admin/candidates/new'
+      preLoaderRoute: typeof AdminCandidatesNewRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
   }
 }
 
@@ -230,6 +249,7 @@ interface AdminRouteRouteChildren {
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminTemplatesRoute: typeof AdminTemplatesRoute
+  AdminCandidatesNewRoute: typeof AdminCandidatesNewRoute
   AdmindashboardIndexRoute: typeof AdmindashboardIndexRoute
   AdminCandidatesIndexRoute: typeof AdminCandidatesIndexRoute
 }
@@ -238,6 +258,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminAnalyticsRoute: AdminAnalyticsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminTemplatesRoute: AdminTemplatesRoute,
+  AdminCandidatesNewRoute: AdminCandidatesNewRoute,
   AdmindashboardIndexRoute: AdmindashboardIndexRoute,
   AdminCandidatesIndexRoute: AdminCandidatesIndexRoute,
 }

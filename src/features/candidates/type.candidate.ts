@@ -23,3 +23,21 @@ export const STATUS_OPTIONS: Array<InterviewStatus | "All"> = [
 	"Hired",
 	"Pending",
 ];
+
+// ─── Form Values for Create/Edit Candidate ────────────────────────────────────
+export interface CandidateFormValues {
+	// Personal Information
+	fullName: string;
+	email: string;
+	phone: string;
+	location: string;
+	// Professional Details
+	currentRole: string;
+	yearsOfExperience: string;
+	skills: string[];
+	// Certifications & Sea Time
+	certCocClass1: boolean;
+	certGmdss: boolean;
+	certFireFighting: boolean;
+	totalSeaTime: string;
+}

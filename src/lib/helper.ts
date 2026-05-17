@@ -9,7 +9,6 @@ export function formatDate(iso: string): string {
 		year: "numeric",
 	});
 }
-		
 
 export function getInitials(name: string): string {
 	return name
