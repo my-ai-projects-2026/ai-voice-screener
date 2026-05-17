@@ -78,14 +78,15 @@
   --surface-variant: #d3e4fe;
   --surface-bright: #f8f9ff;
 
-  --sidebar: hsl(0 0% 98%);
-  --sidebar-foreground: hsl(240 5.3% 26.1%);
-  --sidebar-primary: hsl(240 5.9% 10%);
-  --sidebar-primary-foreground: hsl(0 0% 98%);
-  --sidebar-accent: hsl(240 4.8% 95.9%);
-  --sidebar-accent-foreground: hsl(240 5.9% 10%);
-  --sidebar-border: hsl(220 13% 91%);
-  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+  /* Sidebar uses dark navy regardless of page light/dark mode */
+  --sidebar: #0b1c30;
+  --sidebar-foreground: rgba(255,255,255,0.5);
+  --sidebar-primary: #6bd8cb;
+  --sidebar-primary-foreground: #00201d;
+  --sidebar-accent: rgba(0,106,97,0.20);
+  --sidebar-accent-foreground: #6bd8cb;
+  --sidebar-border: rgba(255,255,255,0.08);
+  --sidebar-ring: #6bd8cb;
 }
 
 .dark {
@@ -109,14 +110,14 @@
   --border: #45464d;
   --input: #45464d;
   --ring: #3B82F6;
-  --sidebar: hsl(240 5.9% 10%);
-  --sidebar-foreground: hsl(240 4.8% 95.9%);
-  --sidebar-primary: hsl(224.3 76.3% 48%);
-  --sidebar-primary-foreground: hsl(0 0% 100%);
-  --sidebar-accent: hsl(240 3.7% 15.9%);
-  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
-  --sidebar-border: hsl(240 3.7% 15.9%);
-  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+  --sidebar: #0b1c30;
+  --sidebar-foreground: rgba(255,255,255,0.5);
+  --sidebar-primary: #6bd8cb;
+  --sidebar-primary-foreground: #00201d;
+  --sidebar-accent: rgba(0,106,97,0.20);
+  --sidebar-accent-foreground: #6bd8cb;
+  --sidebar-border: rgba(255,255,255,0.08);
+  --sidebar-ring: #6bd8cb;
 }
 
 @theme inline {
