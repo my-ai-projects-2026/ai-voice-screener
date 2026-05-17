@@ -1,9 +1,10 @@
-import * as React from "react";
 import { Loader2 } from "lucide-react";
+import type * as React from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export interface ButtonLoadingProps extends React.ComponentProps<typeof Button> {
+export interface ButtonLoadingProps
+	extends React.ComponentProps<typeof Button> {
 	loading?: boolean;
 	label: string;
 	icon?: React.ReactNode;
@@ -23,7 +24,7 @@ export function ButtonLoading({
 			className={cn(
 				"relative transition-all duration-300",
 				loading && "text-transparent hover:text-transparent",
-				className
+				className,
 			)}
 			disabled={disabled || loading}
 			{...props}

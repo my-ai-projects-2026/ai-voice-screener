@@ -1,4 +1,5 @@
-import * as React from "react";
+import type * as React from "react";
+import type { Control, FieldValues, Path } from "react-hook-form";
 import {
 	FormControl,
 	FormField,
@@ -14,7 +15,6 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import type { Control, FieldValues, Path } from "react-hook-form";
 
 export interface SelectFieldProps<T extends FieldValues> {
 	className?: string;
@@ -72,7 +72,7 @@ export function SelectField<T extends FieldValues>({
 												? "border-destructive focus:ring-destructive/20"
 												: success
 													? "border-secondary focus:ring-secondary/20"
-													: "focus:ring-primary focus:border-primary"
+													: "focus:ring-primary focus:border-primary",
 										)}
 									>
 										<SelectValue placeholder={placeholder} />
@@ -88,9 +88,13 @@ export function SelectField<T extends FieldValues>({
 							</SelectContent>
 						</Select>
 						{displayError ? (
-							<FormMessage className="text-destructive font-body-md text-[13px]">{displayError}</FormMessage>
+							<FormMessage className="text-destructive font-body-md text-[13px]">
+								{displayError}
+							</FormMessage>
 						) : successMessage && success ? (
-							<p className="text-secondary font-body-md text-[13px] font-medium">{successMessage}</p>
+							<p className="text-secondary font-body-md text-[13px] font-medium">
+								{successMessage}
+							</p>
 						) : null}
 					</FormItem>
 				);

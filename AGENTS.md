@@ -42,7 +42,12 @@ ai-voice-screener/
 │   │   └── ui/                   # Pure UI primitives from Shadcn UI
 │   ├── data/                     # Local static files & mock configurations
 │   ├── features/                 # Domain functionality, schemas, and models
-│   │   └── auth/                 # Form schemas (e.g., auth.schema.ts)
+│   │   ├── auth/                 # Form schemas (e.g., auth.schema.ts)
+│   │   └── candidates/           # Candidate management sub-domain
+│   │       ├── queries/          # API queries (e.g., getCandidatesQuery.ts)
+│   │       ├── data.candidates.ts # Static mock candidates dataset
+│   │       ├── type.candidate.ts # Domain type definitions for candidates
+│   │       └── ui.components.tsx # Reusable UI components specific to candidates
 │   ├── hooks/                    # Global custom React hooks
 │   ├── integrations/             # Configurations for external platform clients
 │   │   ├── clerk/                # Authentication provider and components

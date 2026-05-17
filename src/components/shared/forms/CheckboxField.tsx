@@ -1,4 +1,6 @@
-import * as React from "react";
+import type * as React from "react";
+import type { Control, FieldValues, Path } from "react-hook-form";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
 	FormControl,
 	FormField,
@@ -6,9 +8,7 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@/components/ui/form";
-import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
-import type { Control, FieldValues, Path } from "react-hook-form";
 
 export interface CheckboxFieldProps<T extends FieldValues> {
 	className?: string;
@@ -42,7 +42,12 @@ export function CheckboxField<T extends FieldValues>({
 				const displayError = errorMessage || fieldState.error?.message;
 
 				return (
-					<FormItem className={cn("flex flex-row items-start space-x-3 space-y-0", className)}>
+					<FormItem
+						className={cn(
+							"flex flex-row items-start space-x-3 space-y-0",
+							className,
+						)}
+					>
 						<FormControl>
 							<div className="relative pt-0.5 flex items-center justify-center">
 								<Checkbox
@@ -50,8 +55,10 @@ export function CheckboxField<T extends FieldValues>({
 									onCheckedChange={field.onChange}
 									className={cn(
 										"border-outline-variant text-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground focus-visible:ring-primary h-5 w-5",
-										isError && "border-destructive focus-visible:ring-destructive/20",
-										success && "border-secondary focus-visible:ring-secondary/20"
+										isError &&
+											"border-destructive focus-visible:ring-destructive/20",
+										success &&
+											"border-secondary focus-visible:ring-secondary/20",
 									)}
 								/>
 							</div>
@@ -62,9 +69,13 @@ export function CheckboxField<T extends FieldValues>({
 								{label}
 							</FormLabel>
 							{displayError ? (
-								<FormMessage className="text-destructive font-body-md text-[13px]">{displayError}</FormMessage>
+								<FormMessage className="text-destructive font-body-md text-[13px]">
+									{displayError}
+								</FormMessage>
 							) : successMessage && success ? (
-								<p className="text-secondary font-body-md text-[13px] font-medium">{successMessage}</p>
+								<p className="text-secondary font-body-md text-[13px] font-medium">
+									{successMessage}
+								</p>
 							) : null}
 						</div>
 					</FormItem>

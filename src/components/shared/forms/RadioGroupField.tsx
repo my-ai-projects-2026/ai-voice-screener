@@ -1,4 +1,5 @@
-import * as React from "react";
+import type * as React from "react";
+import type { Control, FieldValues, Path } from "react-hook-form";
 import {
 	FormControl,
 	FormField,
@@ -8,7 +9,6 @@ import {
 } from "@/components/ui/form";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
-import type { Control, FieldValues, Path } from "react-hook-form";
 
 export interface RadioGroupFieldProps<T extends FieldValues> {
 	className?: string;
@@ -56,14 +56,19 @@ export function RadioGroupField<T extends FieldValues>({
 								className="flex flex-col space-y-1"
 							>
 								{options.map((option) => (
-									<FormItem key={option.value} className="flex items-center space-x-3 space-y-0">
+									<FormItem
+										key={option.value}
+										className="flex items-center space-x-3 space-y-0"
+									>
 										<FormControl>
-											<RadioGroupItem 
-												value={option.value} 
+											<RadioGroupItem
+												value={option.value}
 												className={cn(
 													"border-outline-variant text-primary focus-visible:ring-primary h-5 w-5",
-													isError && "border-destructive focus-visible:ring-destructive/20",
-													success && "border-secondary focus-visible:ring-secondary/20"
+													isError &&
+														"border-destructive focus-visible:ring-destructive/20",
+													success &&
+														"border-secondary focus-visible:ring-secondary/20",
 												)}
 											/>
 										</FormControl>
@@ -75,9 +80,13 @@ export function RadioGroupField<T extends FieldValues>({
 							</RadioGroup>
 						</FormControl>
 						{displayError ? (
-							<FormMessage className="text-destructive font-body-md text-[13px]">{displayError}</FormMessage>
+							<FormMessage className="text-destructive font-body-md text-[13px]">
+								{displayError}
+							</FormMessage>
 						) : successMessage && success ? (
-							<p className="text-secondary font-body-md text-[13px] font-medium">{successMessage}</p>
+							<p className="text-secondary font-body-md text-[13px] font-medium">
+								{successMessage}
+							</p>
 						) : null}
 					</FormItem>
 				);

@@ -85,7 +85,9 @@ function DashboardRoute() {
 								<p className="text-xs font-semibold tracking-wide uppercase text-muted-foreground">
 									{metric.title}
 								</p>
-								<p className="text-3xl font-bold mt-2 text-primary">{metric.value}</p>
+								<p className="text-3xl font-bold mt-2 text-primary">
+									{metric.value}
+								</p>
 							</div>
 							<div className={`p-3 rounded-full ${metric.bg} ${metric.color}`}>
 								<metric.icon className="w-5 h-5" />
@@ -109,7 +111,11 @@ function DashboardRoute() {
 					<div className="h-[300px] w-full mt-6">
 						<ResponsiveContainer width="100%" height="100%">
 							<LineChart data={mockChartData}>
-								<CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+								<CartesianGrid
+									strokeDasharray="3 3"
+									stroke="#e2e8f0"
+									vertical={false}
+								/>
 								<XAxis
 									dataKey="date"
 									stroke="#76777d"
@@ -158,12 +164,17 @@ function DashboardRoute() {
 				<div className="bg-card border border-border rounded-lg p-6 lg:col-span-1 overflow-hidden flex flex-col shadow-sm">
 					<div className="flex justify-between items-center mb-6">
 						<div>
-							<h2 className="text-lg font-bold text-primary">Recent Screenings</h2>
+							<h2 className="text-lg font-bold text-primary">
+								Recent Screenings
+							</h2>
 							<p className="text-xs text-muted-foreground">
 								Latest candidate evaluations
 							</p>
 						</div>
-						<button type="button" className="text-primary text-xs font-semibold hover:underline">
+						<button
+							type="button"
+							className="text-primary text-xs font-semibold hover:underline"
+						>
 							View All
 						</button>
 					</div>

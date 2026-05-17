@@ -1,6 +1,8 @@
-import * as React from "react";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
+import type * as React from "react";
+import type { Control, FieldValues, Path } from "react-hook-form";
+import { Calendar } from "@/components/ui/calendar";
 import {
 	FormControl,
 	FormField,
@@ -13,9 +15,7 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@/components/ui/popover";
-import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
-import type { Control, FieldValues, Path } from "react-hook-form";
 
 export interface DatePickerFieldProps<T extends FieldValues> {
 	className?: string;
@@ -53,7 +53,9 @@ export function DatePickerField<T extends FieldValues>({
 				const displayError = errorMessage || fieldState.error?.message;
 
 				return (
-					<FormItem className={cn("flex flex-col space-y-1.5 w-full", className)}>
+					<FormItem
+						className={cn("flex flex-col space-y-1.5 w-full", className)}
+					>
 						<FormLabel className="font-label-caps text-label-caps text-on-surface-variant">
 							{label}
 						</FormLabel>
@@ -70,7 +72,7 @@ export function DatePickerField<T extends FieldValues>({
 												? "border-destructive focus-visible:ring-destructive/20 focus-visible:outline-none focus-visible:ring-2"
 												: success
 													? "border-secondary focus-visible:ring-secondary/20 focus-visible:outline-none focus-visible:ring-2"
-													: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary"
+													: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary",
 										)}
 									>
 										{icon && (
@@ -98,9 +100,13 @@ export function DatePickerField<T extends FieldValues>({
 							</PopoverContent>
 						</Popover>
 						{displayError ? (
-							<FormMessage className="text-destructive font-body-md text-[13px]">{displayError}</FormMessage>
+							<FormMessage className="text-destructive font-body-md text-[13px]">
+								{displayError}
+							</FormMessage>
 						) : successMessage && success ? (
-							<p className="text-secondary font-body-md text-[13px] font-medium">{successMessage}</p>
+							<p className="text-secondary font-body-md text-[13px] font-medium">
+								{successMessage}
+							</p>
 						) : null}
 					</FormItem>
 				);

@@ -1,4 +1,5 @@
-import * as React from "react";
+import type * as React from "react";
+import type { Control, FieldValues, Path } from "react-hook-form";
 import {
 	FormControl,
 	FormField,
@@ -8,7 +9,6 @@ import {
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
-import type { Control, FieldValues, Path } from "react-hook-form";
 
 export interface TextareaFieldProps<T extends FieldValues>
 	extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "name"> {
@@ -67,15 +67,19 @@ export function TextareaField<T extends FieldValues>({
 											: success
 												? "border-secondary focus-visible:ring-secondary/20"
 												: "focus-visible:ring-primary focus-visible:border-primary",
-										className
+										className,
 									)}
 								/>
 							</div>
 						</FormControl>
 						{displayError ? (
-							<FormMessage className="text-destructive font-body-md text-[13px]">{displayError}</FormMessage>
+							<FormMessage className="text-destructive font-body-md text-[13px]">
+								{displayError}
+							</FormMessage>
 						) : successMessage && success ? (
-							<p className="text-secondary font-body-md text-[13px] font-medium">{successMessage}</p>
+							<p className="text-secondary font-body-md text-[13px] font-medium">
+								{successMessage}
+							</p>
 						) : null}
 					</FormItem>
 				);
