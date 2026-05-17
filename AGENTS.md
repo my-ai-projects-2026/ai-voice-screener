@@ -34,7 +34,9 @@ Welcome! If you are an AI coding assistant or agent, this document provides the 
 2. **Component Architecture**: 
    - Favor small, reusable components. 
    - UI components should be generated using Shadcn (`npx shadcn@latest add <component-name>`).
+   - Always use Shadcn components and do not use form elements like input,button.
 3. **Styling Approach**: 
+  
    - The user values **premium, dynamic designs** with high aesthetic quality. Do not write basic/ugly UI. 
    - Use beautiful color palettes, smooth transitions, and glassmorphism where appropriate.
 4. **Code Quality**: 

@@ -36,7 +36,7 @@ function AdminLayout() {
 	const location = useLocation();
 
 	const mainNav = [
-		{ name: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
+		{ name: "Dashboard", href: "/admin", icon: LayoutDashboard },
 		{ name: "Candidates", href: "/admin/candidates", icon: Users },
 		{ name: "Templates", href: "/admin/templates", icon: FileText },
 		{ name: "Analytics", href: "/admin/analytics", icon: BarChart2 },

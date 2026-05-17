@@ -1,19 +1,18 @@
 import {
-	SignedIn,
-	SignedOut,
+	Show,
 	SignInButton,
 	UserButton,
-} from "@clerk/clerk-react";
+} from "@clerk/tanstack-react-start";
 
 export default function HeaderUser() {
 	return (
 		<>
-			<SignedIn>
+			<Show when="signed-in">
 				<UserButton />
-			</SignedIn>
-			<SignedOut>
+			</Show>
+			<Show when="signed-out">
 				<SignInButton />
-			</SignedOut>
+			</Show>
 		</>
 	);
 }
