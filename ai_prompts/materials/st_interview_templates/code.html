@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Template Library - Screener.AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#76777d",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary-fixed-variant": "#005049",
+                        "primary-fixed": "#dae2fd",
+                        "secondary-container": "#86f2e4",
+                        "on-secondary-container": "#006f66",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#3980f4",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "primary-fixed-dim": "#bec6e0",
+                        "primary-container": "#131b2e",
+                        "surface-dim": "#cbdbf5",
+                        "on-surface-variant": "#45464d",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-fixed": "#131b2e",
+                        "on-secondary-fixed": "#00201d",
+                        "on-background": "#0b1c30",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-fixed": "#d8e2ff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#565e74",
+                        "error-container": "#ffdad6",
+                        "secondary": "#006a61",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-surface": "#213145",
+                        "secondary-fixed": "#89f5e7",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "outline-variant": "#c6c6cd",
+                        "tertiary-container": "#001a42",
+                        "error": "#ba1a1a",
+                        "on-surface": "#0b1c30",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed": "#001a42",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface": "#f8f9ff",
+                        "background": "#f8f9ff",
+                        "primary": "#000000",
+                        "on-primary-container": "#7c839b",
+                        "tertiary": "#000000",
+                        "surface-bright": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "gutter": "20px",
+                        "sm": "12px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "xs": "8px"
+                    },
+                    "fontFamily": {
+                        "score-display": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "transcript-text": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "score-display": ["18px", {"lineHeight": "1.0", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "transcript-text": ["15px", {"lineHeight": "1.8", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .active-nav { border-right: 4px solid #000000; font-weight: 700; color: #000000; }
+        .template-card-shadow { box-shadow: 0px 4px 6px -1px rgba(0,0,0,0.05); }
+        .template-card-shadow:hover { box-shadow: 0px 10px 15px -3px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="flex flex-col h-full fixed left-0 top-0 overflow-y-auto h-screen w-64 border-r border-outline-variant bg-surface dark:bg-surface-container-low z-50">
+<div class="px-lg py-xl">
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-on-primary-fixed">Screener.AI</h1>
+<p class="text-label-caps font-label-caps text-on-surface-variant opacity-70">Admin Console</p>
+</div>
+<nav class="flex-1 px-md space-y-base">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-body-md font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-body-md font-body-md">Candidates</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg active-nav bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-body-md font-body-md">Templates</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="text-body-md font-body-md">Analytics</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-body-md font-body-md">Settings</span>
+</a>
+</nav>
+<div class="p-lg border-t border-outline-variant">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary overflow-hidden">
+<img alt="Recruiter profile avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a recruitment specialist in a bright, modern office setting. The lighting is soft and natural, emphasizing a friendly and objective atmosphere. The individual is wearing a crisp slate-blue blazer, fitting the corporate minimalist aesthetic of the design system. Background features a blurred glass partition with subtle geometric patterns." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMoxFEahTvicpjdrp1GbuW-oiKRtbezfmzLTRcoeOlJrM7r1eOGiVtSZUQ_hoHjoNroSRnzZy1VvioXkdHIf0ZW2TiAMfk4rBM3cKTXoyuymzfrawFXruME_P7lrz6pF5fKN_ZEh9-XLqUAlDDLIozftfqgrJWPLbcl_kuqKA_bhBJOaHOcebfrr2h63SKZ4S083nNs4rafBUaqMOwj0E7tLgBcEuorEZ6jjf_mR1zBRAmlDWR3h80-CJvrqnwANMYqMMPrqabPUk"/>
+</div>
+<div class="overflow-hidden">
+<p class="text-body-md font-bold truncate">Alex Rivera</p>
+<p class="text-label-caps opacity-60 truncate">Senior Recruiter</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar Shell -->
+<header class="flex justify-between items-center w-[calc(100%-256px)] px-lg h-16 sticky top-0 z-40 ml-64 bg-surface dark:bg-surface-container-lowest shadow-sm">
+<div class="flex items-center gap-md">
+<h2 class="text-headline-md font-headline-md font-bold text-primary">Template Library</h2>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
+<input class="pl-10 pr-md py-xs bg-surface-container rounded-lg border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary-container text-body-md w-64" placeholder="Search templates..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-base hover:bg-surface-container rounded-full transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-base hover:bg-surface-container rounded-full transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-64 p-lg min-h-[calc(100vh-64px)]">
+<!-- Header Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-xl gap-md">
+<div>
+<p class="text-body-lg font-body-lg text-on-surface-variant">Manage and organize your standardized interview question sets.</p>
+</div>
+<button class="flex items-center gap-xs px-lg py-md bg-primary text-on-primary rounded-xl font-bold shadow-md hover:opacity-90 transition-all active:scale-95" onclick="location.href='/templates/create'">
+<span class="material-symbols-outlined">add</span>
+<span class="">Create Template</span>
+</button>
+</div>
+<!-- Filter & Stats Bar -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-lg mb-xl">
+<div class="lg:col-span-3 flex flex-wrap items-center gap-md">
+<button class="px-md py-xs bg-primary-container text-on-primary-container rounded-full text-label-caps flex items-center gap-xs">
+                    All Templates <span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<button class="px-md py-xs border border-outline-variant text-on-surface-variant rounded-full text-label-caps hover:bg-surface-container transition-colors">
+                    Standardized
+                </button>
+<button class="px-md py-xs border border-outline-variant text-on-surface-variant rounded-full text-label-caps hover:bg-surface-container transition-colors">
+                    Technical
+                </button>
+<button class="px-md py-xs border border-outline-variant text-on-surface-variant rounded-full text-label-caps hover:bg-surface-container transition-colors">
+                    Behavioral
+                </button>
+<div class="h-6 w-px bg-outline-variant mx-xs"></div>
+<button class="flex items-center gap-xs text-on-surface-variant text-label-caps hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                    More Filters
+                </button>
+</div>
+<div class="flex justify-end items-center gap-sm text-on-surface-variant">
+<span class="text-label-caps">Sorted by: Recently Modified</span>
+<span class="material-symbols-outlined">sort</span>
+</div>
+</div>
+<!-- Bento Grid Template Library -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-lg">
+<!-- Template Card 1 -->
+<div class="group relative bg-surface-container-lowest border border-outline-variant rounded-xl p-lg template-card-shadow transition-all flex flex-col justify-between overflow-hidden">
+<div class="absolute top-0 right-0 p-md opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-xs hover:bg-surface-container rounded-full"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+<div>
+<div class="flex items-center gap-sm mb-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">code</span>
+</div>
+<span class="px-xs py-[2px] bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold rounded uppercase tracking-wider">Technical</span>
+</div>
+<h3 class="text-headline-md font-bold mb-xs">Full Stack Assessment</h3>
+<p class="text-body-md text-on-surface-variant mb-lg line-clamp-2">Standard evaluation for senior full-stack engineers focusing on architecture, React, and Node.js performance.</p>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-md">
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">quiz</span>
+<span class="text-label-caps">12 Questions</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-label-caps">45 Min</span>
+</div>
+</div>
+<button class="text-primary hover:underline font-bold text-label-caps">View Details</button>
+</div>
+</div>
+<!-- Template Card 2 -->
+<div class="group relative bg-surface-container-lowest border border-outline-variant rounded-xl p-lg template-card-shadow transition-all flex flex-col justify-between overflow-hidden">
+<div class="absolute top-0 right-0 p-md opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-xs hover:bg-surface-container rounded-full"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+<div>
+<div class="flex items-center gap-sm mb-md">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined">directions_boat</span>
+</div>
+<span class="px-xs py-[2px] bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold rounded uppercase tracking-wider">Standardized</span>
+</div>
+<h3 class="text-headline-md font-bold mb-xs">Senior Deckhand</h3>
+<p class="text-body-md text-on-surface-variant mb-lg line-clamp-2">Maritime operation proficiency, safety protocols, and team leadership skills for luxury vessel staff.</p>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-md">
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">quiz</span>
+<span class="text-label-caps">8 Questions</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-label-caps">20 Min</span>
+</div>
+</div>
+<button class="text-primary hover:underline font-bold text-label-caps">View Details</button>
+</div>
+</div>
+<!-- Template Card 3 -->
+<div class="group relative bg-surface-container-lowest border border-outline-variant rounded-xl p-lg template-card-shadow transition-all flex flex-col justify-between overflow-hidden">
+<div class="absolute top-0 right-0 p-md opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-xs hover:bg-surface-container rounded-full"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+<div>
+<div class="flex items-center gap-sm mb-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<span class="px-xs py-[2px] bg-surface-container text-on-surface-variant text-[10px] font-bold rounded uppercase tracking-wider">Behavioral</span>
+</div>
+<h3 class="text-headline-md font-bold mb-xs">Executive Leadership</h3>
+<p class="text-body-md text-on-surface-variant mb-lg line-clamp-2">Deep-dive into conflict resolution, strategic vision, and cultural contribution for VP-level roles.</p>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-md">
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">quiz</span>
+<span class="text-label-caps">15 Questions</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-label-caps">60 Min</span>
+</div>
+</div>
+<button class="text-primary hover:underline font-bold text-label-caps">View Details</button>
+</div>
+</div>
+<!-- Template Card 4 -->
+<div class="group relative bg-surface-container-lowest border border-outline-variant rounded-xl p-lg template-card-shadow transition-all flex flex-col justify-between overflow-hidden">
+<div class="absolute top-0 right-0 p-md opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-xs hover:bg-surface-container rounded-full"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+<div>
+<div class="flex items-center gap-sm mb-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<span class="px-xs py-[2px] bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold rounded uppercase tracking-wider">Technical</span>
+</div>
+<h3 class="text-headline-md font-bold mb-xs">DevOps Specialist</h3>
+<p class="text-body-md text-on-surface-variant mb-lg line-clamp-2">CI/CD pipeline management, cloud infrastructure (AWS/Azure), and security auditing protocols.</p>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-md">
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">quiz</span>
+<span class="text-label-caps">10 Questions</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-label-caps">35 Min</span>
+</div>
+</div>
+<button class="text-primary hover:underline font-bold text-label-caps">View Details</button>
+</div>
+</div>
+<!-- Template Card 5 -->
+<div class="group relative bg-surface-container-lowest border border-outline-variant rounded-xl p-lg template-card-shadow transition-all flex flex-col justify-between overflow-hidden">
+<div class="absolute top-0 right-0 p-md opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-xs hover:bg-surface-container rounded-full"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+<div>
+<div class="flex items-center gap-sm mb-md">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined">person</span>
+</div>
+<span class="px-xs py-[2px] bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold rounded uppercase tracking-wider">Standardized</span>
+</div>
+<h3 class="text-headline-md font-bold mb-xs">Customer Success Lead</h3>
+<p class="text-body-md text-on-surface-variant mb-lg line-clamp-2">Empathy-driven problem solving, churn reduction strategies, and enterprise account management.</p>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-md">
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">quiz</span>
+<span class="text-label-caps">9 Questions</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-label-caps">30 Min</span>
+</div>
+</div>
+<button class="text-primary hover:underline font-bold text-label-caps">View Details</button>
+</div>
+</div>
+<!-- Empty State / Create New Card -->
+<div class="group relative border-2 border-dashed border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center text-center hover:bg-surface-container transition-colors cursor-pointer min-h-[220px]">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-md group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</div>
+<h3 class="text-body-lg font-bold mb-xs">Add New Template</h3>
+<p class="text-body-md text-on-surface-variant max-w-[200px]">Start from scratch or import from existing documentation.</p>
+</div>
+</div>
+<!-- Featured Guide / AI Tip (Asymmetric Layout element) -->
+<div class="mt-xl grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="md:col-span-2 bg-primary-container rounded-xl p-xl flex flex-col md:flex-row gap-lg items-center relative overflow-hidden">
+<!-- Background decorative element -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary opacity-20 -mr-32 -mt-32 rounded-full blur-3xl"></div>
+<div class="flex-1 z-10">
+<div class="flex items-center gap-xs text-on-tertiary-container text-label-caps mb-xs">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                        AI Insight
+                    </div>
+<h3 class="text-headline-md font-bold text-white mb-sm">Optimize your questions with Screener AI</h3>
+<p class="text-body-md text-on-primary-container mb-md">Our data shows that 'Technical' templates with 10-12 questions yield the highest applicant completion rate. Try our template analyzer to see how yours perform.</p>
+<button class="px-lg py-sm bg-white text-primary-container rounded-lg font-bold text-label-caps hover:bg-opacity-90 transition-all">Analyze Library</button>
+</div>
+<div class="w-48 h-48 rounded-xl bg-primary flex items-center justify-center p-md z-10 shrink-0 shadow-xl overflow-hidden">
+<img alt="Data analytics visualization" class="w-full h-full object-cover opacity-80" data-alt="A sophisticated data visualization dashboard showing interconnected nodes and performance metrics in a futuristic UI. The color scheme is deep blues and teals, matching the Screener.AI professional brand. The image captures the feeling of high-tech efficiency and trust in AI-driven data." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA55vvlQ2jWq62U6tLxGNb_u7WmWihGh24fFBzuehbs9YND_sbcc43h2jEM8wAht3gXStNE8pE98C_nyvT58K9mUR6sXLoDljUMVzSie6q3O7dM5nAslrA1KmPs79m5BWGZV9JbOqvrw3dDRHKJvHpsmetwcygj8O-AkzH3mmaYZtcQ2jo2n--49lCMiRYQ6cdTc1HP497pgbhLR5wfO4Qhglkg4S4F25s5TZKJuZn3U--uxoCQxnPIvtcjRrKD7hjrK-6nie34zW4"/>
+</div>
+</div>
+<div class="bg-surface-variant rounded-xl p-xl border border-outline-variant flex flex-col">
+<h3 class="text-body-lg font-bold mb-md">Quick Stats</h3>
+<div class="space-y-md flex-1">
+<div class="flex justify-between items-center">
+<span class="text-label-caps text-on-surface-variant">Total Templates</span>
+<span class="font-bold">24</span>
+</div>
+<div class="w-full bg-outline-variant h-[2px] opacity-20"></div>
+<div class="flex justify-between items-center">
+<span class="text-label-caps text-on-surface-variant">Most Used</span>
+<span class="font-bold">Full Stack</span>
+</div>
+<div class="w-full bg-outline-variant h-[2px] opacity-20"></div>
+<div class="flex justify-between items-center">
+<span class="text-label-caps text-on-surface-variant">Average Duration</span>
+<span class="font-bold">32m</span>
+</div>
+</div>
+<button class="mt-xl text-primary font-bold text-label-caps flex items-center justify-center gap-xs w-full py-sm border border-primary rounded-lg hover:bg-primary hover:text-white transition-colors">
+                    View Full Report
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+</body></html>

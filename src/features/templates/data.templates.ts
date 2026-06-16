@@ -1,0 +1,268 @@
+import type { InterviewTemplate } from "./type.template";
+
+export const templates: InterviewTemplate[] = [
+	{
+		id: "temp-001",
+		title: "Full Stack Assessment",
+		category: "Technical",
+		description:
+			"Standard evaluation for senior full-stack engineers focusing on frontend, backend, and system design.",
+		questionsCount: 12,
+		durationMin: 45,
+		createdAt: "2026-05-10T10:00:00Z",
+		updatedAt: "2026-06-15T14:30:00Z",
+	},
+	{
+		id: "temp-002",
+		title: "Senior Deckhand",
+		category: "Standardized",
+		description:
+			"Maritime operation proficiency, safety protocols, and team leadership skills.",
+		questionsCount: 8,
+		durationMin: 20,
+		createdAt: "2026-04-12T08:30:00Z",
+		updatedAt: "2026-06-14T09:15:00Z",
+	},
+	{
+		id: "temp-003",
+		title: "Executive Leadership",
+		category: "Behavioral",
+		description:
+			"Deep-dive into conflict resolution, strategic vision, and cultural alignment.",
+		questionsCount: 15,
+		durationMin: 60,
+		createdAt: "2026-05-01T11:00:00Z",
+		updatedAt: "2026-06-13T16:45:00Z",
+	},
+	{
+		id: "temp-004",
+		title: "DevOps Specialist",
+		category: "Technical",
+		description:
+			"CI/CD pipeline management, cloud infrastructure (AWS/Azure), and infrastructure as code.",
+		questionsCount: 10,
+		durationMin: 35,
+		createdAt: "2026-05-20T09:00:00Z",
+		updatedAt: "2026-06-12T11:20:00Z",
+	},
+	{
+		id: "temp-005",
+		title: "Customer Success Lead",
+		category: "Standardized",
+		description:
+			"Empathy-driven problem solving, churn reduction strategies, and enterprise account management.",
+		questionsCount: 9,
+		durationMin: 30,
+		createdAt: "2026-05-15T13:45:00Z",
+		updatedAt: "2026-06-10T10:00:00Z",
+	},
+	{
+		id: "temp-006",
+		title: "Frontend Developer",
+		category: "Technical",
+		description:
+			"Focus on CSS layout, modern React features, state management, and web performance.",
+		questionsCount: 8,
+		durationMin: 25,
+		createdAt: "2026-06-01T09:00:00Z",
+		updatedAt: "2026-06-09T17:00:00Z",
+	},
+	{
+		id: "temp-007",
+		title: "Behavioral Screener",
+		category: "Behavioral",
+		description:
+			"Standard HR behavioral screen covering collaboration, work ethic, and adaptivity.",
+		questionsCount: 10,
+		durationMin: 40,
+		createdAt: "2026-03-15T14:00:00Z",
+		updatedAt: "2026-06-08T15:30:00Z",
+	},
+	{
+		id: "temp-008",
+		title: "Product Manager Core",
+		category: "Standardized",
+		description:
+			"Product roadmap prioritization, user empathy, and data-driven product decisions.",
+		questionsCount: 12,
+		durationMin: 45,
+		createdAt: "2026-02-18T10:30:00Z",
+		updatedAt: "2026-06-07T11:00:00Z",
+	},
+	{
+		id: "temp-009",
+		title: "Backend Architect",
+		category: "Technical",
+		description:
+			"Advanced database design, distributed systems, API performance, and caching strategies.",
+		questionsCount: 14,
+		durationMin: 50,
+		createdAt: "2026-01-20T08:00:00Z",
+		updatedAt: "2026-06-06T09:45:00Z",
+	},
+	{
+		id: "temp-010",
+		title: "Sales Representative",
+		category: "Behavioral",
+		description:
+			"Communication skills, negotiation strategies, rejection resilience, and target closing.",
+		questionsCount: 8,
+		durationMin: 30,
+		createdAt: "2026-05-25T11:30:00Z",
+		updatedAt: "2026-06-05T14:15:00Z",
+	},
+	{
+		id: "temp-011",
+		title: "Mobile Engineer (iOS/Android)",
+		category: "Technical",
+		description:
+			"Mobile app lifecycle, memory management, offline storage, and UI performance.",
+		questionsCount: 11,
+		durationMin: 40,
+		createdAt: "2026-04-10T15:00:00Z",
+		updatedAt: "2026-06-04T16:20:00Z",
+	},
+	{
+		id: "temp-012",
+		title: "General Onboarding",
+		category: "Standardized",
+		description:
+			"Basic introduction, availability check, and cultural alignment screen.",
+		questionsCount: 5,
+		durationMin: 15,
+		createdAt: "2026-03-01T09:00:00Z",
+		updatedAt: "2026-06-03T10:00:00Z",
+	},
+	{
+		id: "temp-013",
+		title: "Quality Assurance Automation",
+		category: "Technical",
+		description:
+			"Automated test scripting, unit vs. integration testing, and bug lifecycle.",
+		questionsCount: 10,
+		durationMin: 30,
+		createdAt: "2026-05-12T13:00:00Z",
+		updatedAt: "2026-06-02T11:40:00Z",
+	},
+	{
+		id: "temp-014",
+		title: "Security Analyst",
+		category: "Technical",
+		description:
+			"Threat modeling, vulnerability scanning, network security, and compliance protocols.",
+		questionsCount: 12,
+		durationMin: 45,
+		createdAt: "2026-02-25T10:00:00Z",
+		updatedAt: "2026-06-01T13:50:00Z",
+	},
+	{
+		id: "temp-015",
+		title: "Data Analyst",
+		category: "Technical",
+		description:
+			"SQL query optimization, data visualization principles, and descriptive statistics.",
+		questionsCount: 9,
+		durationMin: 35,
+		createdAt: "2026-04-18T14:20:00Z",
+		updatedAt: "2026-05-30T15:00:00Z",
+	},
+	{
+		id: "temp-016",
+		title: "HR Specialist",
+		category: "Behavioral",
+		description:
+			"Conflict resolution, employee onboarding, benefits administration, and retention strategies.",
+		questionsCount: 10,
+		durationMin: 35,
+		createdAt: "2026-03-22T09:15:00Z",
+		updatedAt: "2026-05-28T10:30:00Z",
+	},
+	{
+		id: "temp-017",
+		title: "Cloud Architect",
+		category: "Technical",
+		description:
+			"Multi-cloud architectures, serverless design, scalability, and cost optimization.",
+		questionsCount: 15,
+		durationMin: 60,
+		createdAt: "2026-01-15T08:45:00Z",
+		updatedAt: "2026-05-25T09:15:00Z",
+	},
+	{
+		id: "temp-018",
+		title: "Customer Support Agent",
+		category: "Standardized",
+		description:
+			"Troubleshooting clarity, communication templates, and patience/empathy metrics.",
+		questionsCount: 8,
+		durationMin: 25,
+		createdAt: "2026-05-02T13:30:00Z",
+		updatedAt: "2026-05-22T14:00:00Z",
+	},
+	{
+		id: "temp-019",
+		title: "Financial Analyst",
+		category: "Technical",
+		description:
+			"Financial modeling, Excel efficiency, forecasting, and risk analysis.",
+		questionsCount: 11,
+		durationMin: 40,
+		createdAt: "2026-04-05T11:00:00Z",
+		updatedAt: "2026-05-20T11:45:00Z",
+	},
+	{
+		id: "temp-020",
+		title: "Marketing Manager",
+		category: "Behavioral",
+		description:
+			"Campaign strategy, brand positioning, collaborative brainstorming, and agency management.",
+		questionsCount: 10,
+		durationMin: 40,
+		createdAt: "2026-03-30T10:00:00Z",
+		updatedAt: "2026-05-18T10:30:00Z",
+	},
+	{
+		id: "temp-021",
+		title: "UI/UX Designer",
+		category: "Standardized",
+		description:
+			"User journey mapping, design systems understanding, usability testing, and wireframing.",
+		questionsCount: 8,
+		durationMin: 30,
+		createdAt: "2026-02-10T14:00:00Z",
+		updatedAt: "2026-05-15T15:20:00Z",
+	},
+	{
+		id: "temp-022",
+		title: "Machine Learning Engineer",
+		category: "Technical",
+		description:
+			"Feature engineering, model evaluation metrics, deep learning frameworks, and ML ops.",
+		questionsCount: 13,
+		durationMin: 50,
+		createdAt: "2026-05-05T09:30:00Z",
+		updatedAt: "2026-05-12T10:00:00Z",
+	},
+	{
+		id: "temp-023",
+		title: "Operations Coordinator",
+		category: "Standardized",
+		description:
+			"Scheduling efficiency, logistics management, vendor communications, and problem solving.",
+		questionsCount: 10,
+		durationMin: 35,
+		createdAt: "2026-04-20T11:15:00Z",
+		updatedAt: "2026-05-10T11:30:00Z",
+	},
+	{
+		id: "temp-024",
+		title: "Content Writer",
+		category: "Behavioral",
+		description:
+			"Storytelling, editing workflows, tone of voice adaptability, and constructive feedback handling.",
+		questionsCount: 8,
+		durationMin: 30,
+		createdAt: "2026-03-12T13:45:00Z",
+		updatedAt: "2026-05-08T14:00:00Z",
+	},
+];

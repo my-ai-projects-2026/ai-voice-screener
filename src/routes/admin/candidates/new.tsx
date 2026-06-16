@@ -1,14 +1,16 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { FormProvider, useForm } from "react-hook-form";
+import { createCandidate } from "#/features/candidates/mutations/createMutation";
+import type { CandidateFormValues } from "#/features/candidates/schema";
 import { PageHeader } from "@/components/shared/containers/page-header";
 import { Button } from "@/components/ui/button";
-import type { CandidateFormValues } from "@/features/candidates/type.candidate";
 import {
 	Certification,
 	PersonalInformation,
 	ProfessionalDetail,
 	ResumeUpload,
-} from "@/features/candidates/ui.components";
+} from "@/features/candidates";
 
 export const Route = createFileRoute("/admin/candidates/new")({
 	component: NewCandidatePage,
@@ -16,6 +18,7 @@ export const Route = createFileRoute("/admin/candidates/new")({
 
 function NewCandidatePage() {
 	const navigate = useNavigate({ from: "/admin/candidates/new" });
+	const queryClient = useQueryClient();
 
 	const form = useForm<CandidateFormValues>({
 		defaultValues: {
@@ -33,8 +36,20 @@ function NewCandidatePage() {
 		},
 	});
 
+	const { mutate, isPending } = useMutation({
+		mutationFn: (variables: CandidateFormValues) =>
+			createCandidate({ data: variables }),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: ["candidates"] });
+			navigate({ to: "/admin/candidates" });
+		},
+		onError: (error) => {
+			console.error("Failed to create candidate:", error);
+		},
+	});
+
 	function onSubmit(data: CandidateFormValues) {
-		console.log("Candidate Form Submitted:", data);
+		mutate(data);
 	}
 
 	return (
@@ -56,9 +71,10 @@ function NewCandidatePage() {
 								</Button>
 								<Button
 									type="submit"
-									className="bg-[#0b1c30] text-white hover:bg-[#131b2e] font-semibold px-6 py-2.5 rounded-lg h-auto"
+									disabled={isPending}
+									className="bg-[#0b1c30] text-white hover:bg-[#131b2e] font-semibold px-6 py-2.5 rounded-lg h-auto disabled:opacity-50 disabled:cursor-not-allowed"
 								>
-									Save Candidate
+									{isPending ? "Saving..." : "Save Candidate"}
 								</Button>
 							</>
 						}

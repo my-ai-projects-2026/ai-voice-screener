@@ -1,11 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-	CheckCircle2,
-	Mic,
-	MoreVertical,
-	TrendingUp,
-	Users,
-} from "lucide-react";
+import type { ColumnDef } from "@tanstack/react-table";
+import { CheckCircle2, Mic, TrendingUp, Users } from "lucide-react";
 import {
 	CartesianGrid,
 	Line,
@@ -15,11 +10,64 @@ import {
 	XAxis,
 	YAxis,
 } from "recharts";
+import type { InterviewRecord } from "@/commons/types/interview";
+import { DataTable } from "@/components/shared/DataTable";
 import {
 	mockChartData,
 	mockDashboardMetrics,
 	mockRecentInterviews,
 } from "@/data/dashboard";
+
+const columns: ColumnDef<InterviewRecord>[] = [
+	{
+		id: "candidate",
+		header: "Candidate",
+		cell: ({ row }) => {
+			const interview = row.original;
+			return (
+				<div className="py-1">
+					<div className="font-semibold text-primary">
+						{interview.candidateName}
+					</div>
+					<div className="text-[11px] text-muted-foreground">
+						{interview.role}
+					</div>
+				</div>
+			);
+		},
+	},
+	{
+		id: "score",
+		header: () => <div className="text-right pr-4">Score</div>,
+		cell: ({ row }) => {
+			const interview = row.original;
+			return (
+				<div className="py-1 text-right pr-4">
+					{interview.score !== null ? (
+						<div className="flex items-center justify-end gap-2">
+							<span className="text-base font-bold text-primary">
+								{interview.score}
+							</span>
+							<span
+								className={`w-2 h-2 rounded-full ${
+									interview.score >= 80
+										? "bg-secondary" // Teal for high pass
+										: interview.score >= 50
+											? "bg-primary"
+											: "bg-destructive"
+								}`}
+							/>
+						</div>
+					) : (
+						<span className="inline-block px-2.5 py-1 text-[10px] font-semibold rounded-full bg-muted text-muted-foreground">
+							{interview.status === "in_progress" ? "Live" : "Pending"}
+						</span>
+					)}
+				</div>
+			);
+		},
+	},
+];
 
 export const Route = createFileRoute("/admin/(dashboard)/")({
 	component: DashboardRoute,
@@ -180,55 +228,12 @@ function DashboardRoute() {
 					</div>
 
 					<div className="overflow-auto flex-1">
-						<table className="w-full text-left text-sm">
-							<thead className="text-[10px] font-semibold tracking-wide uppercase text-muted-foreground border-b border-border">
-								<tr>
-									<th className="pb-3 font-semibold">Candidate</th>
-									<th className="pb-3 font-semibold text-right">Score</th>
-								</tr>
-							</thead>
-							<tbody>
-								{mockRecentInterviews.slice(0, 5).map((interview) => (
-									<tr
-										key={interview.id}
-										className="border-b border-border/50 last:border-0 hover:bg-muted/50 transition-colors group cursor-pointer"
-									>
-										<td className="py-4 h-[56px]">
-											<div className="font-semibold text-primary">
-												{interview.candidateName}
-											</div>
-											<div className="text-[11px] text-muted-foreground">
-												{interview.role}
-											</div>
-										</td>
-										<td className="py-4 h-[56px] text-right">
-											{interview.score !== null ? (
-												<div className="flex items-center justify-end gap-2">
-													<span className="text-base font-bold text-primary">
-														{interview.score}
-													</span>
-													<span
-														className={`w-2 h-2 rounded-full ${
-															interview.score >= 80
-																? "bg-secondary" // Teal for high pass
-																: interview.score >= 50
-																	? "bg-primary"
-																	: "bg-destructive"
-														}`}
-													/>
-												</div>
-											) : (
-												<span className="inline-block px-2.5 py-1 text-[10px] font-semibold rounded-full bg-muted text-muted-foreground">
-													{interview.status === "in_progress"
-														? "Live"
-														: "Pending"}
-												</span>
-											)}
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
+						<DataTable
+							columns={columns}
+							data={mockRecentInterviews}
+							pageSize={4}
+							itemName="screening"
+						/>
 					</div>
 				</div>
 			</div>

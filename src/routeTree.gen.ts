@@ -16,6 +16,7 @@ import { Route as AuthSignUpRouteImport } from './routes/auth/sign-up'
 import { Route as AuthSignInRouteImport } from './routes/auth/sign-in'
 import { Route as AdminTemplatesRouteImport } from './routes/admin/templates'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
+import { Route as AdminInterviewTemplatesRouteImport } from './routes/admin/interview-templates'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin/analytics'
 import { Route as AdminCandidatesIndexRouteImport } from './routes/admin/candidates/index'
 import { Route as AdmindashboardIndexRouteImport } from './routes/admin/(dashboard)/index'
@@ -56,6 +57,11 @@ const AdminSettingsRoute = AdminSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminInterviewTemplatesRoute = AdminInterviewTemplatesRouteImport.update({
+  id: '/interview-templates',
+  path: '/interview-templates',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
   id: '/analytics',
   path: '/analytics',
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteRouteWithChildren
   '/auth': typeof AuthRouteRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/interview-templates': typeof AdminInterviewTemplatesRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/templates': typeof AdminTemplatesRoute
   '/auth/sign-in': typeof AuthSignInRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRouteRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/interview-templates': typeof AdminInterviewTemplatesRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/templates': typeof AdminTemplatesRoute
   '/auth/sign-in': typeof AuthSignInRoute
@@ -108,6 +116,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteRouteWithChildren
   '/auth': typeof AuthRouteRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/interview-templates': typeof AdminInterviewTemplatesRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/templates': typeof AdminTemplatesRoute
   '/auth/sign-in': typeof AuthSignInRoute
@@ -123,6 +132,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/auth'
     | '/admin/analytics'
+    | '/admin/interview-templates'
     | '/admin/settings'
     | '/admin/templates'
     | '/auth/sign-in'
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/admin/analytics'
+    | '/admin/interview-templates'
     | '/admin/settings'
     | '/admin/templates'
     | '/auth/sign-in'
@@ -148,6 +159,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/auth'
     | '/admin/analytics'
+    | '/admin/interview-templates'
     | '/admin/settings'
     | '/admin/templates'
     | '/auth/sign-in'
@@ -214,6 +226,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSettingsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/interview-templates': {
+      id: '/admin/interview-templates'
+      path: '/interview-templates'
+      fullPath: '/admin/interview-templates'
+      preLoaderRoute: typeof AdminInterviewTemplatesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/analytics': {
       id: '/admin/analytics'
       path: '/analytics'
@@ -247,6 +266,7 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteRouteChildren {
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
+  AdminInterviewTemplatesRoute: typeof AdminInterviewTemplatesRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminTemplatesRoute: typeof AdminTemplatesRoute
   AdminCandidatesNewRoute: typeof AdminCandidatesNewRoute
@@ -256,6 +276,7 @@ interface AdminRouteRouteChildren {
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminAnalyticsRoute: AdminAnalyticsRoute,
+  AdminInterviewTemplatesRoute: AdminInterviewTemplatesRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminTemplatesRoute: AdminTemplatesRoute,
   AdminCandidatesNewRoute: AdminCandidatesNewRoute,

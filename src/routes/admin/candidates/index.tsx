@@ -1,18 +1,9 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
-import {
-	type ColumnDef,
-	flexRender,
-	getCoreRowModel,
-	getFilteredRowModel,
-	getPaginationRowModel,
-	useReactTable,
-} from "@tanstack/react-table";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import type { ColumnDef } from "@tanstack/react-table";
 import {
 	CheckCircle2,
 	ChevronDown,
-	ChevronLeft,
-	ChevronRight,
 	Clock,
 	Eye,
 	Filter,
@@ -24,6 +15,8 @@ import {
 	TrendingUp,
 } from "lucide-react";
 import { useState } from "react";
+import { KpiCard, ScoreCell, StatusBadge } from "#/features/candidates";
+import { DataTable } from "@/components/shared/DataTable";
 import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
@@ -32,25 +25,12 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-	Table,
-	TableBody,
-	TableCell,
-	TableHead,
-	TableHeader,
-	TableRow,
-} from "@/components/ui/table";
 import { getCandidatesQueryOptions } from "@/features/candidates/queries/getCandidatesQuery";
 import {
 	type Candidate,
 	type InterviewStatus,
 	STATUS_OPTIONS,
 } from "@/features/candidates/type.candidate";
-import {
-	KpiCard,
-	ScoreCell,
-	StatusBadge,
-} from "@/features/candidates/ui.components";
 import { formatDate, getInitials } from "@/lib/helper";
 
 export const Route = createFileRoute("/admin/candidates/")({
@@ -71,6 +51,28 @@ function getAvatarColors(name: string): { bg: string; text: string } {
 	];
 	const idx = name.charCodeAt(0) % palette.length;
 	return palette[idx];
+}
+
+// ─── filter ────────────────────────────────────────────────────────────────
+
+function filterCandidates(
+	candidates: Candidate[],
+	statusFilter: InterviewStatus | "All",
+	scoreFilter: string,
+) {
+	return candidates.filter((c) => {
+		const statusOk =
+			statusFilter === "All" || c.interviewStatus === statusFilter;
+		const scoreOk =
+			scoreFilter === "All"
+				? true
+				: scoreFilter === "80-100"
+					? c.aiMatchScore >= 80
+					: scoreFilter === "50-79"
+						? c.aiMatchScore >= 50 && c.aiMatchScore < 80
+						: c.aiMatchScore < 50;
+		return statusOk && scoreOk;
+	});
 }
 
 // ─── columns ────────────────────────────────────────────────────────────────
@@ -165,6 +167,8 @@ const columns: ColumnDef<Candidate>[] = [
 // ─── page component ──────────────────────────────────────────────────────────
 
 function CandidatesRoute() {
+	const navigate = useNavigate({ from: "/admin/candidates/" });
+
 	const { data: candidatesData } = useSuspenseQuery(
 		getCandidatesQueryOptions(),
 	);
@@ -175,35 +179,10 @@ function CandidatesRoute() {
 	const [statusFilter, setStatusFilter] = useState<InterviewStatus | "All">(
 		"All",
 	);
+
 	const [scoreFilter, setScoreFilter] = useState<string>("All");
 
-	const filtered = candidates.filter((c) => {
-		const statusOk =
-			statusFilter === "All" || c.interviewStatus === statusFilter;
-		const scoreOk =
-			scoreFilter === "All"
-				? true
-				: scoreFilter === "80-100"
-					? c.aiMatchScore >= 80
-					: scoreFilter === "50-79"
-						? c.aiMatchScore >= 50 && c.aiMatchScore < 80
-						: c.aiMatchScore < 50;
-		return statusOk && scoreOk;
-	});
-
-	const table = useReactTable({
-		data: filtered,
-		columns,
-		getCoreRowModel: getCoreRowModel(),
-		getFilteredRowModel: getFilteredRowModel(),
-		getPaginationRowModel: getPaginationRowModel(),
-		initialState: { pagination: { pageSize: 8 } },
-	});
-
-	const { pageIndex, pageSize } = table.getState().pagination;
-	const total = filtered.length;
-	const from = pageIndex * pageSize + 1;
-	const to = Math.min((pageIndex + 1) * pageSize, total);
+	const filtered = filterCandidates(candidates, statusFilter, scoreFilter);
 
 	return (
 		<div className="space-y-6">
@@ -311,102 +290,23 @@ function CandidatesRoute() {
 			</div>
 
 			{/* ── Table ── */}
-			<div className="bg-white border border-[#e5eeff] rounded-xl shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05)] overflow-hidden">
-				<div className="overflow-x-auto">
-					<Table>
-						<TableHeader>
-							<TableRow className="border-b border-[#e5eeff] hover:bg-transparent">
-								{table.getHeaderGroups().map((hg) =>
-									hg.headers.map((header) => (
-										<TableHead
-											key={header.id}
-											className="h-12 px-4 text-[10px] font-semibold tracking-[0.08em] uppercase text-[#45464d] bg-[#f8f9ff]"
-										>
-											{header.isPlaceholder
-												? null
-												: flexRender(
-														header.column.columnDef.header,
-														header.getContext(),
-													)}
-										</TableHead>
-									)),
-								)}
-							</TableRow>
-						</TableHeader>
-						<TableBody>
-							{table.getRowModel().rows.length === 0 ? (
-								<TableRow>
-									<TableCell
-										colSpan={columns.length}
-										className="h-32 text-center text-sm text-[#45464d]"
-									>
-										No candidates match your filters.
-									</TableCell>
-								</TableRow>
-							) : (
-								table.getRowModel().rows.map((row) => (
-									<TableRow
-										key={row.id}
-										className="h-14 border-b border-[#e5eeff] hover:bg-[#f8f9ff] transition-colors cursor-pointer"
-									>
-										{row.getVisibleCells().map((cell) => (
-											<TableCell key={cell.id} className="px-4 py-0">
-												{flexRender(
-													cell.column.columnDef.cell,
-													cell.getContext(),
-												)}
-											</TableCell>
-										))}
-									</TableRow>
-								))
-							)}
-						</TableBody>
-					</Table>
-				</div>
-
-				{/* Pagination */}
-				<div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3.5 border-t border-[#e5eeff] bg-white">
-					<p className="text-xs text-[#45464d]">
-						{total === 0
-							? "No results"
-							: `Showing ${from} to ${to} of ${total} candidate${total !== 1 ? "s" : ""}`}
-					</p>
-					<div className="flex items-center gap-2">
-						<Button
-							id="candidates-prev-btn"
-							variant="outline"
-							size="sm"
-							className="gap-1.5 border-[#c6c6cd] text-[#0b1c30] hover:bg-[#eff4ff] h-8 px-3 text-xs"
-							onClick={() => table.previousPage()}
-							disabled={!table.getCanPreviousPage()}
-						>
-							<ChevronLeft className="w-3.5 h-3.5" />
-							Previous
-						</Button>
-						<Button
-							id="candidates-next-btn"
-							variant="outline"
-							size="sm"
-							className="gap-1.5 border-[#c6c6cd] text-[#0b1c30] hover:bg-[#eff4ff] h-8 px-3 text-xs"
-							onClick={() => table.nextPage()}
-							disabled={!table.getCanNextPage()}
-						>
-							Next
-							<ChevronRight className="w-3.5 h-3.5" />
-						</Button>
-					</div>
-				</div>
-			</div>
+			<DataTable
+				columns={columns}
+				data={filtered}
+				pageSize={8}
+				itemName="candidate"
+			/>
 
 			{/* ── FAB ── */}
-			<button
+			<Button
 				id="new-interview-fab"
 				type="button"
 				className="fixed bottom-6 right-6 flex items-center gap-2 bg-[#0b1c30] text-white text-sm font-semibold px-5 py-3 rounded-full shadow-[0_10px_25px_-5px_rgba(11,28,48,0.4)] hover:bg-[#131b2e] hover:shadow-[0_20px_30px_-8px_rgba(11,28,48,0.5)] active:scale-95 transition-all duration-200 z-40"
+				onClick={() => navigate({ to: "/admin/candidates/new" })}
 			>
 				<Plus className="w-4 h-4" />
 				New Interview
-			</button>
+			</Button>
 		</div>
 	);
 }

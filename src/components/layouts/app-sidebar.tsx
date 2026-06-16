@@ -24,7 +24,7 @@ import {
 const mainNav = [
 	{ name: "Dashboard", href: "/admin", icon: LayoutDashboard },
 	{ name: "Candidates", href: "/admin/candidates", icon: Users },
-	{ name: "Templates", href: "/admin/templates", icon: FileText },
+	{ name: "Templates", href: "/admin/interview-templates", icon: FileText },
 	{ name: "Analytics", href: "/admin/analytics", icon: BarChart2 },
 ];
 
